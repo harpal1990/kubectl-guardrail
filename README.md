@@ -333,44 +333,8 @@ The token is stored in the restricted kubeconfig. Protect that file, do not comm
 
 The Role is limited to selected read-only resources in namespace `demo`. It does not grant cluster-wide visibility. If Claude needs access to another namespace, create a separately reviewed Role/RoleBinding for that namespace rather than granting broad cluster-admin access.
 
-## 9. Suggested YouTube recording flow
 
-1. **Hook:** show a disposable kind cluster and demonstrate the risk of unrestricted AI access.
-2. Recreate the `demo` namespace and nginx workload.
-3. **Layer 1:** explain `.claude/settings.json`; demonstrate command approval/denial and its limitations.
-4. **Layer 3:** apply the ServiceAccount, Role and RoleBinding.
-5. Generate the restricted kubeconfig and show `kubectl auth whoami`.
-6. Ask Claude to list pods successfully.
-7. Ask Claude to delete pods and the namespace; show Kubernetes `Forbidden`.
-8. Switch to the normal administrator terminal and show its access remains unchanged.
-9. Close with the principle: **Do not rely only on what an AI is told not to do. Restrict what its authenticated identity is allowed to do.**
-
-## YouTube metadata
-
-**Suggested title**
-
-AI vs PROD: Stop Claude from Deleting Kubernetes | Claude Code + RBAC Guardrails
-
-**Suggested description**
-
-Can Claude accidentally delete your Kubernetes workloads? In this hands-on lab, we connect Claude Code to a disposable kind cluster and demonstrate two practical guardrail layers.
-
-- Layer 1: Claude Code project permissions (`deny` and `ask`)
-- Layer 3: Kubernetes RBAC with a dedicated read-only ServiceAccount
-- A separate kubeconfig for Claude
-- `kubectl auth whoami` and `kubectl auth can-i` verification
-- Destructive-operation tests and proof that normal administrator access remains separate
-
-This is a lab demonstration using kind. Do not test unrestricted destructive prompts against production clusters.
-
-Subscribe to TechServerGlobal for practical DevOps, Kubernetes, AI, SRE and cloud engineering tutorials.
-
-**Suggested tags**
-
-Claude Code, Kubernetes RBAC, Claude AI, kind Kubernetes, kubectl, Kubernetes security, AI DevOps, DevSecOps, Kubernetes ServiceAccount, TechServerGlobal
-
----
-
+*
 ## Cleanup
 
 When finished, remove the demo namespace from your normal administrator terminal:
