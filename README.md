@@ -7,7 +7,7 @@
 This lab demonstrates two protection layers for Claude Code when it operates a Kubernetes cluster:
 
 1. **Layer 1 – Claude Code permissions:** project-level command rules that deny selected destructive shell commands and ask before running kubectl commands.
-2. **Layer 3 – Kubernetes RBAC:** a dedicated, read-only Kubernetes ServiceAccount used by Claude. The Kubernetes API server enforces its permissions.
+2. **Layer 2 – Kubernetes RBAC:** a dedicated, read-only Kubernetes ServiceAccount used by Claude. The Kubernetes API server enforces its permissions.
 
 > **Lab only:** Use a disposable kind cluster. Do not run the unrestricted/deletion demonstration against a production cluster.
 
@@ -147,7 +147,7 @@ Claude Code permission patterns are a client-side safety control, not a Kubernet
 
 The exact permission behavior can vary by Claude Code version. Verify the rules in your installed version before recording.
 
-## 3. Layer 3 – Create a read-only Kubernetes identity
+## 3. Layer 2 – Create a read-only Kubernetes identity
 
 Apply the RBAC manifest:
 
