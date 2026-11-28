@@ -2,7 +2,7 @@
 
 **YouTube project for TechServerGlobal**
 
-**Video title:** AI vs PROD: Stop Claude from Deleting Kubernetes | Claude Code + RBAC Guardrails
+AI vs PROD: Stop Claude from Deleting Kubernetes | Claude Code + RBAC Guardrails
 
 This lab demonstrates two protection layers for Claude Code when it operates a Kubernetes cluster:
 
