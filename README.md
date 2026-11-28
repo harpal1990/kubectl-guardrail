@@ -15,12 +15,15 @@ This lab demonstrates two protection layers for Claude Code when it operates a K
 
 ```text
 ai-vs-prod/
-├── .claude/
-│   └── settings.json                 # Layer 1 Claude Code permissions
+├── claude/
+    └── settings.json                 # Layer 1 Claude Code permissions
+    Hooks/
+     └──block-kubectl-delete.sh
+│   
 ├── k8s/
 │   └── demo-app.yaml                 # Disposable demo namespace and nginx workload
 ├── rbac/
-│   └── claude-readonly.yaml          # Layer 3 ServiceAccount, Role and RoleBinding
+│   └── claude-readonly.yaml          # Layer 2 ServiceAccount, Role and RoleBinding
 ├── scripts/
 │   ├── create-restricted-kubeconfig.sh
 │   ├── verify-access.sh
