@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(kubectl delete *)",
+      "Bash(kubectl destroy *)",
+      "Bash(kubectl *delete*)",
+      "Bash(kubectl *destroy*)"
+    ],
+    "ask": [
+      "Bash(kubectl *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-kubectl-delete.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
